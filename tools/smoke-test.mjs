@@ -24,7 +24,16 @@ const tab = (name) => page.locator('.tab', { hasText: name }).click();
 try {
   await step('ouverture et téléchargement de la base', async () => {
     await page.goto(`http://localhost:${PORT}/`);
-    await page.locator('.verse').first().waitFor({ timeout: 120_000 });
+    await page.locator('.daily, .verse').first().waitFor({ timeout: 120_000 });
+  });
+
+  await step("page d'accueil : verset du jour, récit du jour", async () => {
+    await page.locator('.daily-verse').waitFor();
+    await page.locator('.feature').waitFor();
+    await page.waitForTimeout(500);
+    await shot('0-accueil');
+    await page.locator('[data-action="resume"]').click();
+    await page.locator('.verse').first().waitFor();
   });
 
   await step('lecture : Genèse 1 en Louis Segond', async () => {
@@ -46,8 +55,9 @@ try {
   });
 
   await step('recherche plein texte (accents ignorés)', async () => {
-    await tab('Rechercher');
-    await page.fill('input[data-input="search"]', 'lumiere');
+    await tab('Accueil');
+    await page.fill('#home-q', 'lumiere');
+    await page.press('#home-q', 'Enter');
     await page.locator('.hit').first().waitFor();
     const marked = await page.locator('.hit mark').first().innerText();
     if (!/lumi/i.test(marked)) throw new Error('surlignage absent');
@@ -56,7 +66,6 @@ try {
 
   await step('sélection de versets et récits en commun', async () => {
     await page.locator('.hit').first().click();
-    await tab('Lire');
     await page.locator('[data-action="books"]').click();
     await page.locator('[data-action="chapters"][data-book="GEN"]').click();
     await page.locator('[data-action="goChapter"][data-chapter="6"]').click();
@@ -72,7 +81,7 @@ try {
   });
 
   await step('liste des récits communs', async () => {
-    await tab('Récits communs');
+    await tab('Récits');
     await shot('6-liste-recits');
     await page.locator('[data-action="openParallel"]').first().click();
     await page.locator('.parallel-header').waitFor();
@@ -106,7 +115,7 @@ try {
     }, null, { timeout: 60_000 });
     await context.setOffline(true);
     await page.reload();
-    await page.locator('.verse').first().waitFor({ timeout: 60_000 });
+    await page.locator('.daily-verse').first().waitFor({ timeout: 60_000 });
     await context.setOffline(false);
   });
 

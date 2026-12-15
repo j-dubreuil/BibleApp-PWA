@@ -109,7 +109,7 @@ a { color: var(--lapis); }
 
 .tabs {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
-  display: grid; grid-template-columns: repeat(4, 1fr);
+  display: grid; grid-template-columns: repeat(5, 1fr);
   padding-bottom: env(safe-area-inset-bottom);
   background: color-mix(in srgb, var(--vellum) 94%, transparent);
   backdrop-filter: saturate(160%) blur(16px);
@@ -387,3 +387,56 @@ mark { background: var(--highlight); color: inherit; border-radius: 3px; padding
 @media (prefers-reduced-motion: reduce) {
   .verse.highlighted { animation: none; background: var(--select); }
 }
+
+/* Accueil -------------------------------------------------------------------- */
+
+/* Le verset du jour, présenté comme une ouverture de chapitre. */
+.daily {
+  margin: -14px -16px 0; padding: 22px 24px 30px;
+  background: linear-gradient(var(--lapis), var(--lapis-deep));
+  color: var(--on-lapis);
+}
+.daily-date { margin: 0 0 14px; font: italic 19px var(--serif); color: var(--gold-light); text-align: center; }
+.daily-verse { margin: 0; }
+.daily-verse p { margin: 0; font: 400 24px/1.42 var(--serif); }
+.daily-verse .initial { color: var(--gold-light); font-size: 3.1em; }
+.daily-verse footer { clear: both; margin-top: 14px; font: 600 17px var(--serif); color: var(--gold-light); }
+.daily-edition { margin-left: 6px; font: 400 13px var(--sans); color: var(--on-lapis); opacity: 0.7; }
+.daily-actions { display: flex; align-items: center; gap: 6px; margin-top: 16px; }
+.daily-actions .icon-btn { color: var(--gold-light); }
+.btn.gold { background: var(--gold); border-color: var(--gold); color: #1b1608; font-weight: 600; }
+
+.resume {
+  display: flex; align-items: center; gap: 14px; width: 100%;
+  margin: -14px 0 0; padding: 14px 16px; position: relative;
+  border: 0; border-radius: var(--radius); background: var(--vellum); text-align: left;
+  box-shadow: 0 12px 28px -18px rgba(20, 42, 87, 0.45);
+}
+.resume-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--lapis); color: var(--gold-light); flex: none; }
+.resume-title { font: 600 21px/1.2 var(--serif); color: var(--lapis); }
+@media (prefers-color-scheme: dark) { .resume-title { color: var(--gold-light); } }
+
+.home-search { margin-top: 22px; }
+.home-label { display: block; margin: 0 4px 8px; font: 600 19px var(--serif); color: var(--rubric); }
+.home-search-row { position: relative; }
+.home-search-row .field { margin: 0; padding-right: 52px; }
+.search-go { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); color: var(--lapis); }
+@media (prefers-color-scheme: dark) { .search-go { color: var(--gold-light); } }
+
+.feature {
+  display: flex; flex-direction: column; gap: 6px; width: 100%; padding: 16px 18px;
+  border: 0; border-left: 4px solid var(--kind); border-radius: 4px var(--radius) var(--radius) 4px;
+  background: var(--vellum); text-align: left;
+}
+.feature-title { font: 600 22px/1.25 var(--serif); }
+.feature-text { font: italic 16px/1.4 var(--serif); color: var(--muted); }
+
+.discover { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.discover-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-height: 132px;
+  padding: 14px; border: 0; border-radius: var(--radius); background: var(--vellum); text-align: left;
+}
+.discover-icon { color: var(--gold); margin-bottom: 4px; }
+.discover-title { font: 600 17px/1.25 var(--serif); }
+.home-search + .section, .discover + .install-banner { margin-top: 22px; }
+.footer-link { display: block; margin: 14px auto 0; color: var(--muted); font-size: 14px; }

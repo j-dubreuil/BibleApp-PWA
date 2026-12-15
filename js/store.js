@@ -4,6 +4,25 @@ import {
 } from './text-tools.js';
 
 const SCHEMA_VERSION = 4;
+
+/** Versets du jour : passages connus, d'un seul verset, numérotés de la même façon dans les trois traductions
+ *  (Psaumes en numérotation hébraïque, convertie pour la Vulgate). */
+const VERSES_OF_THE_DAY = [
+  ['GEN', 1, 1], ['JHN', 1, 1], ['PSA', 23, 1], ['MAT', 5, 9], ['ISA', 41, 10], ['1CO', 13, 4],
+  ['MIC', 6, 8], ['JHN', 13, 34], ['PRO', 3, 5], ['ROM', 12, 21], ['GEN', 1, 27], ['MAT', 11, 28],
+  ['PSA', 119, 105], ['1JN', 4, 8], ['DEU', 6, 4], ['LUK', 6, 31], ['ECC', 3, 1], ['JHN', 8, 32],
+  ['JOS', 1, 9], ['PHP', 4, 13], ['LEV', 19, 18], ['MAT', 7, 7], ['PSA', 121, 1], ['GAL', 5, 22],
+  ['1SA', 16, 7], ['JHN', 14, 6], ['ISA', 40, 31], ['EPH', 4, 32], ['EXO', 3, 14], ['LUK', 6, 36],
+  ['PSA', 27, 1], ['ROM', 8, 28], ['JER', 29, 11], ['MAT', 6, 34], ['PRO', 17, 17], ['1CO', 13, 13],
+  ['LAM', 3, 22], ['JHN', 15, 13], ['HEB', 11, 1], ['GEN', 12, 2], ['MAT', 5, 14], ['COL', 3, 14],
+  ['PSA', 136, 1], ['ACT', 20, 35], ['JAS', 1, 19], ['EXO', 20, 12], ['1PE', 5, 7], ['1JN', 4, 18],
+  ['DEU', 31, 6], ['MAT', 22, 39], ['1TH', 5, 16], ['JHN', 3, 16], ['REV', 21, 4],
+];
+
+/** Psaume en numérotation hébraïque → numéro grec et latin (pour les psaumes de la liste ci-dessus). */
+function greekPsalm(n) {
+  return (n >= 11 && n <= 113) || (n >= 117 && n <= 146) ? n - 1 : n;
+}
 const prefs = {
   get(key, fallback) {
     try {
@@ -245,6 +264,35 @@ export class Store {
   nameForms(key, translation) {
     const lang = translation.corpus === 'quran' ? 'q' + translation.language : translation.language;
     return this.names[key]?.[lang] ?? [];
+  }
+
+  // --- Page d'accueil ---
+
+  /** Jour local, pour changer de verset et de récit chaque jour (le même pour tous ce jour-là). */
+  static dayNumber(date = new Date()) {
+    return Math.floor((date.getTime() - date.getTimezoneOffset() * 60000) / 86400000);
+  }
+
+  /** Verset du jour dans la traduction choisie (numérotation des Psaumes adaptée). */
+  async verseOfDay(date = new Date()) {
+    const t = this.currentTranslation;
+    if (!t) return null;
+    const start = Store.dayNumber(date) % VERSES_OF_THE_DAY.length;
+    for (let k = 0; k < VERSES_OF_THE_DAY.length; k++) {
+      const [book, c, v] = VERSES_OF_THE_DAY[(start + k) % VERSES_OF_THE_DAY.length];
+      const chapter = book === 'PSA' && t.greekPsalms ? greekPsalm(c) : c;
+      const [verse] = await this.versesIn(t.id, passage(book, chapter, v));
+      if (verse) {
+        return { book, chapter, verse: v, text: verse.text, reference: `${this.bookName(book)} ${chapter}:${v}` };
+      }
+    }
+    return null;
+  }
+
+  parallelOfDay(date = new Date()) {
+    if (!this.parallels.length) return null;
+    // Décalage pour ne pas suivre le même rythme que le verset du jour.
+    return this.parallels[(Store.dayNumber(date) * 7 + 3) % this.parallels.length];
   }
 
   // --- Recherche ---

@@ -6,8 +6,9 @@ Version web de l'app [BibleApp](https://github.com/j-dubreuil/BibleApp) (iPhone)
 
 ## Fonctionnalités
 
-Les mêmes que les apps iPhone et Android :
+Les mêmes que les apps iPhone et Android, avec en plus une page d'accueil :
 
+- **Accueil** : verset du jour (le même pour tous ce jour-là, dans la traduction choisie), reprise de la lecture, recherche directe, récit commun du jour, accès aux traditions, à la frise et aux canons.
 - **Lire** : Louis Segond 1910 (français), World English Bible (anglais), Vulgate clémentine (latin) ; liste des livres avec l'étiquette « Deutérocanonique », taille du texte réglable, numérotation des Psaumes expliquée.
 - **Rechercher** : recherche plein texte (FTS5), sans tenir compte des accents ni des majuscules ; `"expression exacte"` entre guillemets.
 - **Récits communs** : sélectionnez des versets, puis comparez avec la Torah (hébreu, JPS 1917) et le Coran (arabe, Pickthall) ; 40 thèmes, époques racontées et dates de rédaction ; recherche par noms propres.

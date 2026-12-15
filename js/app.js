@@ -15,6 +15,7 @@ let installPrompt = null;
 const svg = (path, size = 22) =>
   `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
 const ICON = {
+  home: 'M3 11l9-7 9 7M5 9.5V20h5v-6h4v6h5V9.5',
   read: 'M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM20 19v2H6',
   search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4',
   shared: 'M7 7h13l-4-4M17 17H4l4 4',
@@ -45,12 +46,13 @@ const KIND = {
 // --- Navigation : une pile d'écrans par onglet ------------------------------------
 
 const TABS = [
+  { id: 'home', label: 'Accueil', root: { name: 'home' } },
   { id: 'read', label: 'Lire', root: { name: 'reader' } },
   { id: 'search', label: 'Rechercher', root: { name: 'search', query: '' } },
-  { id: 'shared', label: 'Récits communs', root: { name: 'parallels' } },
+  { id: 'shared', label: 'Récits', root: { name: 'parallels' } },
   { id: 'traditions', label: 'Traditions', root: { name: 'traditions' } },
 ];
-let tab = 'read';
+let tab = 'home';
 const stacks = Object.fromEntries(TABS.map((t) => [t.id, [t.root]]));
 const current = () => stacks[tab].at(-1);
 let scrollAfterRender = null;
@@ -197,6 +199,96 @@ const isStandalone = () => window.matchMedia('(display-mode: standalone)').match
 // --- Écrans ------------------------------------------------------------------------
 
 const SCREENS = {
+  // Accueil
+  async home() {
+    const [verse, parallel] = await Promise.all([store.verseOfDay(), Promise.resolve(store.parallelOfDay())]);
+    const today = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+    const t = store.currentTranslation;
+    const showInstall = !isStandalone() && !localStorage.getItem('bible.installDismissed');
+    const kind = parallel ? (KIND[parallel.kind] ?? KIND.parallel) : null;
+    const sources = parallel ? [
+      ['Bible', parallel.bible.length > 0], ['Torah', store.torahPassages(parallel).length > 0], ['Coran', parallel.quran.length > 0],
+    ].filter(([, present]) => present).map(([label]) => `<span class="source-mark">${label}</span>`).join('') : '';
+    const traditionCount = store.traditions?.traditions.length ?? 0;
+
+    return {
+      title: 'Bible',
+      body: `
+        <section class="daily" aria-labelledby="daily-title">
+          <p class="daily-date">${esc(today.charAt(0).toUpperCase() + today.slice(1))}</p>
+          <h2 id="daily-title" class="sr-only">Verset du jour</h2>
+          ${verse ? `
+            <blockquote class="daily-verse">
+              <p>${withInitial(verse.text)}</p>
+              <footer>${esc(verse.reference)} <span class="daily-edition">${esc(t?.name ?? '')}</span></footer>
+            </blockquote>
+            <div class="daily-actions">
+              <button class="btn gold" data-action="readAt" data-book="${esc(verse.book)}" data-chapter="${verse.chapter}" data-verse="${verse.verse}">Lire le chapitre</button>
+              <button class="icon-btn" data-action="copyDaily" aria-label="Copier le verset">${svg(ICON.copy, 20)}</button>
+              ${navigator.share ? `<button class="icon-btn" data-action="shareDaily" aria-label="Partager le verset">${svg(ICON.share, 20)}</button>` : ''}
+            </div>` : '<p>Aucun verset disponible dans cette traduction.</p>'}
+        </section>
+
+        <button class="resume" data-action="resume">
+          <span class="resume-icon">${svg(ICON.read, 22)}</span>
+          <span class="row-text">
+            <span class="small muted">Reprendre la lecture</span>
+            <span class="resume-title">${esc(store.title)}</span>
+            <span class="small muted">${esc(t?.name ?? '')}</span>
+          </span>
+          <span class="chev">${svg(ICON.chevron, 18)}</span>
+        </button>
+
+        <form class="home-search" data-submit="homeSearch" role="search">
+          <label for="home-q" class="home-label">Chercher dans la Bible</label>
+          <div class="home-search-row">
+            <input id="home-q" class="field" type="search" name="q" placeholder="Un mot, ou &quot;une expression&quot;" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+            <button class="icon-btn search-go" type="submit" aria-label="Rechercher">${svg(ICON.search, 20)}</button>
+          </div>
+        </form>
+
+        ${parallel ? `
+          <h3 class="section">Récit commun du jour</h3>
+          <button class="feature ${kind.cls}" data-action="openSharedOfDay" data-id="${esc(parallel.id)}">
+            <span class="feature-title">${esc(parallel.theme)}</span>
+            ${parallel.period ? `<span class="feature-text">${esc(parallel.period)}</span>` : ''}
+            <span class="theme-meta"><span class="theme-kind">${kind.label}</span>${sources}</span>
+          </button>
+          <button class="link" data-action="tab" data-tab="shared">Voir les ${store.parallels.length} récits communs</button>` : ''}
+
+        <h3 class="section">Découvrir</h3>
+        <div class="discover">
+          <button class="discover-card" data-action="tab" data-tab="traditions">
+            <span class="discover-icon">${svg(ICON.traditions, 24)}</span>
+            <span class="discover-title">Traditions chrétiennes</span>
+            <span class="small muted">${traditionCount} courants présentés de la même façon</span>
+          </button>
+          <button class="discover-card" data-action="homeTimeline">
+            <span class="discover-icon">${svg(ICON.calendar, 24)}</span>
+            <span class="discover-title">Frise chronologique</span>
+            <span class="small muted">Séparations et rapprochements des Églises</span>
+          </button>
+          <button class="discover-card" data-action="homeCanon">
+            <span class="discover-icon">${svg(ICON.books, 24)}</span>
+            <span class="discover-title">66, 73 ou 81 livres ?</span>
+            <span class="small muted">Pourquoi les Bibles diffèrent</span>
+          </button>
+          <button class="discover-card" data-action="homeIntro">
+            <span class="discover-icon">${svg(ICON.info, 24)}</span>
+            <span class="discover-title">Bible, Torah et Coran</span>
+            <span class="small muted">Ce que l'app rapproche, et ce qu'elle ne prétend pas faire</span>
+          </button>
+        </div>
+
+        ${showInstall ? `
+          <div class="install-banner">
+            <button class="install-open" data-action="install">${svg(ICON.download, 18)} Installer l'app sur votre téléphone</button>
+            <button class="icon-btn small" data-action="dismissInstall" aria-label="Masquer">${svg(ICON.close, 16)}</button>
+          </div>` : ''}
+        <button class="link footer-link" data-action="sources">Sources et licences des textes</button>`,
+    };
+  },
+
   // Lecture
   async reader() {
     const t = store.currentTranslation;
@@ -204,7 +296,6 @@ const SCREENS = {
     const chips = store.parallelsInCurrentChapter.map((p) =>
       `<button class="chip" data-action="openParallel" data-id="${esc(p.id)}">${svg((KIND[p.kind] ?? KIND.parallel).icon, 15)} ${esc(p.theme)}</button>`).join('');
     const note = store.psalmNote;
-    const showInstall = !isStandalone() && !localStorage.getItem('bible.installDismissed');
     const key = `${store.translationId}/${store.position.book}/${store.position.chapter}`;
     const enter = key !== lastReaderKey;
     lastReaderKey = key;
@@ -243,12 +334,7 @@ const SCREENS = {
         <nav class="chapter-nav" aria-label="Chapitres">
           ${chapterLink(store.previousPosition, 'prevChapter', 'Chapitre précédent')}
           ${chapterLink(store.nextPosition, 'nextChapter', 'Chapitre suivant')}
-        </nav>
-        ${showInstall ? `
-          <div class="install-banner">
-            <button class="install-open" data-action="install">${svg(ICON.download, 18)} Installer l'app sur votre téléphone</button>
-            <button class="icon-btn small" data-action="dismissInstall" aria-label="Masquer">${svg(ICON.close, 16)}</button>
-          </div>` : ''}`,
+        </nav>`,
       bottom: sel ? `
         <div class="selection-bar">
           <span class="selection-ref">${esc(store.reference(sel, 'bible'))}</span>
@@ -773,6 +859,29 @@ const ACTIONS = {
   timeline: () => push({ name: 'timeline' }),
   tradition: (el) => push({ name: 'tradition', id: el.dataset.id }),
   install: () => push({ name: 'install' }),
+  resume: () => {
+    tab = 'read';
+    scrollAfterRender = 'top';
+    render();
+  },
+  openSharedOfDay: (el) => {
+    tab = 'shared';
+    stacks.shared = [TABS.find((t) => t.id === 'shared').root, { name: 'parallel', id: el.dataset.id }];
+    history.pushState({ bible: true }, '');
+    scrollAfterRender = 'top';
+    render();
+  },
+  homeTimeline: () => push({ name: 'timeline' }),
+  homeCanon: () => push({ name: 'canon' }),
+  homeIntro: () => push({ name: 'intro' }),
+  copyDaily: async () => {
+    const v = await store.verseOfDay();
+    if (v) copy(`« ${v.text} » — ${v.reference} (${store.translationId})`);
+  },
+  shareDaily: async () => {
+    const v = await store.verseOfDay();
+    if (v) navigator.share?.({ text: `« ${v.text} » — ${v.reference} (${store.translationId})` }).catch(() => {});
+  },
   dismissInstall: () => {
     try { localStorage.setItem('bible.installDismissed', '1'); } catch { /* sans effet */ }
     render();
@@ -828,6 +937,17 @@ app.addEventListener('click', (event) => {
   const el = event.target.closest('[data-action]');
   if (!el || el.disabled) return;
   ACTIONS[el.dataset.action]?.(el, event);
+});
+app.addEventListener('submit', (event) => {
+  const form = event.target.closest('[data-submit="homeSearch"]');
+  if (!form) return;
+  event.preventDefault();
+  const query = new FormData(form).get('q')?.toString() ?? '';
+  if (!query.trim()) return;
+  tab = 'search';
+  stacks.search = [{ name: 'search', query }];
+  scrollAfterRender = 'top';
+  render();
 });
 app.addEventListener('keydown', (event) => {
   if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('.verse')) {
