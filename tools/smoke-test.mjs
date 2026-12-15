@@ -1,5 +1,6 @@
 // Test rapide de dist/ dans Chromium (Playwright) : ouverture, lecture, recherche,
 // récits communs, traditions, puis relance hors ligne.
+import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { serve } from './serve.mjs';
 
@@ -16,6 +17,8 @@ const step = async (label, fn) => {
   await fn();
   console.log(`✓ ${label}`);
 };
+mkdirSync('captures', { recursive: true });
+const shot = (name) => page.screenshot({ path: `captures/${name}.png` });
 const tab = (name) => page.locator('.tab', { hasText: name }).click();
 
 try {
@@ -27,6 +30,8 @@ try {
   await step('lecture : Genèse 1 en Louis Segond', async () => {
     const text = await page.locator('.verses').innerText();
     if (!/commencement/i.test(text)) throw new Error('Genèse 1:1 introuvable');
+    await page.waitForTimeout(600);
+    await shot('1-lecture');
   });
 
   await step('changement de traduction (Vulgate) et Psaume 22', async () => {
@@ -35,6 +40,8 @@ try {
     await page.locator('[data-action="chapters"][data-book="PSA"]').click();
     await page.locator('[data-action="goChapter"][data-chapter="22"]').click();
     await page.locator('.note', { hasText: '23' }).waitFor();
+    await page.waitForTimeout(500);
+    await shot('2-psaume-vulgate');
     await page.selectOption('select[data-change="translation"]', 'LSG');
   });
 
@@ -44,6 +51,7 @@ try {
     await page.locator('.hit').first().waitFor();
     const marked = await page.locator('.hit mark').first().innerText();
     if (!/lumi/i.test(marked)) throw new Error('surlignage absent');
+    await shot('3-recherche');
   });
 
   await step('sélection de versets et récits en commun', async () => {
@@ -54,26 +62,37 @@ try {
     await page.locator('[data-action="goChapter"][data-chapter="6"]').click();
     await page.locator('#v13').click();
     await page.locator('#v14').click();
+    await shot('4-selection');
     await page.locator('[data-action="compare"]').click();
     await page.getByText("J'ai compris").click();
     await page.locator('.segmented').waitFor();
     await page.locator('[data-corpus="quran"]').click();
     await page.locator('.passage .ref', { hasText: 'Coran' }).first().waitFor();
+    await shot('5-recits-coran');
   });
 
   await step('liste des récits communs', async () => {
     await tab('Récits communs');
+    await shot('6-liste-recits');
     await page.locator('[data-action="openParallel"]').first().click();
     await page.locator('.parallel-header').waitFor();
+    await shot('7-recit');
   });
 
   await step('traditions et frise', async () => {
     await tab('Traditions');
+    await shot('8-traditions');
     await page.locator('[data-action="tradition"]').first().click();
     await page.locator('.info').first().waitFor();
     await tab('Traditions');
     await page.locator('[data-action="timeline"]').click();
     await page.locator('.timeline li').first().waitFor();
+    await shot('9-frise');
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await tab('Lire');
+    await page.waitForTimeout(400);
+    await shot('10-lecture-sombre');
+    await page.emulateMedia({ colorScheme: 'light' });
   });
 
   await step('relance hors ligne (service worker)', async () => {

@@ -49,6 +49,24 @@ cpSync(wasm, join(dist, 'vendor', 'sqlite3.wasm'));
 cpSync(dbPath, join(dist, 'bible.sqlite'));
 writeFileSync(join(dist, '.nojekyll'), '');
 
+// Polices (Fontsource, licence OFL), servies par le site pour fonctionner hors ligne.
+const FONTS = [
+  ['eb-garamond', 'eb-garamond-latin-400-normal.woff2'],
+  ['eb-garamond', 'eb-garamond-latin-400-italic.woff2'],
+  ['eb-garamond', 'eb-garamond-latin-600-normal.woff2'],
+  ['amiri', 'amiri-arabic-400-normal.woff2'],
+  ['frank-ruhl-libre', 'frank-ruhl-libre-hebrew-400-normal.woff2'],
+];
+mkdirSync(join(dist, 'fonts'));
+for (const [pkg, file] of FONTS) {
+  const source = join(root, 'node_modules', '@fontsource', pkg, 'files', file);
+  if (!existsSync(source)) {
+    console.error(`Police introuvable : ${source}`);
+    process.exit(1);
+  }
+  cpSync(source, join(dist, 'fonts', file));
+}
+
 // Empreintes : toute modification de l'app ou de la base crée de nouveaux caches.
 const hashOf = (paths) => {
   const hash = createHash('sha256');

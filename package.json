@@ -9,7 +9,10 @@
     "test": "node tools/smoke-test.mjs"
   },
   "dependencies": {
-    "@sqlite.org/sqlite-wasm": "^3.46.0-build1"
+    "@sqlite.org/sqlite-wasm": "^3.46.0-build1",
+    "@fontsource/eb-garamond": "^5.1.0",
+    "@fontsource/amiri": "^5.1.0",
+    "@fontsource/frank-ruhl-libre": "^5.1.0"
   },
   "devDependencies": {
     "playwright": "^1.49.0"

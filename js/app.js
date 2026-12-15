@@ -81,6 +81,7 @@ function openReader(verse = null) {
 // --- Rendu --------------------------------------------------------------------
 
 let renderToken = 0;
+let lastReaderKey = null;
 
 async function render() {
   const token = ++renderToken;
@@ -176,6 +177,21 @@ function row({ action, data = {}, title, subtitle = '', icon = '', badge = '' })
     </button>`;
 }
 
+/** Premier verset du chapitre : sa première lettre devient une lettrine. */
+function withInitial(text) {
+  const m = text.match(/^([^\p{L}]*)(\p{L})([\s\S]*)$/u);
+  return m ? `${esc(m[1])}<span class="initial" aria-hidden="true">${esc(m[2])}</span><span class="sr-only">${esc(m[2])}</span>${esc(m[3])}` : esc(text);
+}
+
+function chapterLink(position, action, label) {
+  if (!position) return '<span></span>';
+  return `
+    <button class="chapter-link ${action === 'nextChapter' ? 'next' : ''}" data-action="${action}">
+      <span class="small muted">${label}</span>
+      <span class="chapter-link-title">${esc(store.bookName(position.book))} ${position.chapter}</span>
+    </button>`;
+}
+
 const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 
 // --- Écrans ------------------------------------------------------------------------
@@ -189,6 +205,9 @@ const SCREENS = {
       `<button class="chip" data-action="openParallel" data-id="${esc(p.id)}">${svg((KIND[p.kind] ?? KIND.parallel).icon, 15)} ${esc(p.theme)}</button>`).join('');
     const note = store.psalmNote;
     const showInstall = !isStandalone() && !localStorage.getItem('bible.installDismissed');
+    const key = `${store.translationId}/${store.position.book}/${store.position.chapter}`;
+    const enter = key !== lastReaderKey;
+    lastReaderKey = key;
 
     return {
       title: store.title,
@@ -200,31 +219,36 @@ const SCREENS = {
           </select>
         </label>`,
       body: `
+        <header class="chapter-head">
+          <button class="book-name" data-action="chapters" data-book="${esc(store.position.book)}">${esc(store.currentBook?.name ?? '')}</button>
+          <p class="chapter-num" aria-label="Chapitre ${store.position.chapter}">${store.position.chapter}</p>
+          <p class="edition">${esc(t?.name ?? '')}</p>
+        </header>
+        <article class="page ${enter ? 'enter' : ''}">
+          ${chips ? `<div class="chips">${chips}</div>` : ''}
+          ${note ? `<button class="note" data-action="canon">${svg(ICON.hash, 15)} ${esc(note)}</button>` : ''}
+          <div class="verses" style="font-size:${store.fontSize}px">
+            ${store.verses.map((v, i) => `
+              <p id="v${v.number}" class="verse ${store.selected.has(v.number) ? 'selected' : ''} ${v.number === store.highlightedVerse ? 'highlighted' : ''}"
+                 data-action="toggleVerse" data-n="${v.number}" role="button" tabindex="0" aria-pressed="${store.selected.has(v.number)}">
+                <span class="vn">${v.number}</span><span class="vt">${i === 0 ? withInitial(v.text) : esc(v.text)}</span>
+              </p>`).join('')}
+          </div>
+          ${sel ? '' : '<p class="hint">Touchez des versets pour les sélectionner : vous verrez les récits que la Torah et le Coran partagent avec eux.</p>'}
+          <div class="font-size" role="group" aria-label="Taille du texte">
+            <button class="btn small" data-action="fontSmaller" aria-label="Réduire le texte">A−</button>
+            <button class="btn small" data-action="fontBigger" aria-label="Agrandir le texte">A+</button>
+          </div>
+        </article>
+        <nav class="chapter-nav" aria-label="Chapitres">
+          ${chapterLink(store.previousPosition, 'prevChapter', 'Chapitre précédent')}
+          ${chapterLink(store.nextPosition, 'nextChapter', 'Chapitre suivant')}
+        </nav>
         ${showInstall ? `
           <div class="install-banner">
             <button class="install-open" data-action="install">${svg(ICON.download, 18)} Installer l'app sur votre téléphone</button>
             <button class="icon-btn small" data-action="dismissInstall" aria-label="Masquer">${svg(ICON.close, 16)}</button>
-          </div>` : ''}
-        <h2 class="chapter-title">${esc(store.title)}</h2>
-        <p class="muted small">${esc(t?.name ?? '')} — ${esc(t?.tradition ?? '')}</p>
-        ${chips ? `<div class="chips">${chips}</div>` : ''}
-        ${note ? `<button class="note" data-action="canon">${svg(ICON.hash, 15)} ${esc(note)}</button>` : ''}
-        ${sel ? '' : '<p class="muted small">Touchez des versets pour les sélectionner et voir les récits en commun avec la Torah et le Coran.</p>'}
-        <div class="verses" style="font-size:${store.fontSize}px">
-          ${store.verses.map((v) => `
-            <p id="v${v.number}" class="verse ${store.selected.has(v.number) ? 'selected' : ''} ${v.number === store.highlightedVerse ? 'highlighted' : ''}"
-               data-action="toggleVerse" data-n="${v.number}" role="button" tabindex="0" aria-pressed="${store.selected.has(v.number)}">
-              <sup>${v.number}</sup>${esc(v.text)}
-            </p>`).join('')}
-        </div>
-        <div class="chapter-nav">
-          <button class="btn" data-action="prevChapter" ${store.previousPosition ? '' : 'disabled'}>‹ Précédent</button>
-          <span class="font-size">
-            <button class="btn small" data-action="fontSmaller" aria-label="Réduire le texte">A−</button>
-            <button class="btn small" data-action="fontBigger" aria-label="Agrandir le texte">A+</button>
-          </span>
-          <button class="btn" data-action="nextChapter" ${store.nextPosition ? '' : 'disabled'}>Suivant ›</button>
-        </div>`,
+          </div>` : ''}`,
       bottom: sel ? `
         <div class="selection-bar">
           <span class="selection-ref">${esc(store.reference(sel, 'bible'))}</span>
@@ -344,10 +368,22 @@ const SCREENS = {
       body: `
         <p class="muted">Des textes d'époques différentes qui partagent des personnages et des récits.</p>
         <input class="field" type="search" placeholder="Filtrer les thèmes" data-input="filterRows" aria-label="Filtrer les thèmes">
-        <div class="list">${store.parallels.map((p) => `<div class="filterable" data-name="${esc(fold(p.theme))}">${row({
-          action: 'openParallel', data: { id: p.id }, title: p.theme, icon: (KIND[p.kind] ?? KIND.parallel).icon,
-          subtitle: [p.bible[0] && store.reference(p.bible[0], 'bible'), p.quran[0] && `Coran ${p.quran[0].c1}:${p.quran[0].v1}`].filter(Boolean).join(' · '),
-        })}</div>`).join('')}</div>
+        <div class="list themes">${store.parallels.map((p) => {
+          const kind = KIND[p.kind] ?? KIND.parallel;
+          const sources = [
+            ['Bible', p.bible.length > 0],
+            ['Torah', store.torahPassages(p).length > 0],
+            ['Coran', p.quran.length > 0],
+          ].filter(([, present]) => present).map(([label]) => `<span class="source-mark">${label}</span>`).join('');
+          return `<div class="filterable" data-name="${esc(fold(p.theme))}">
+            <button class="row theme ${kind.cls}" data-action="openParallel" data-id="${esc(p.id)}">
+              <span class="row-text">
+                <span class="row-title">${esc(p.theme)}</span>
+                <span class="theme-meta"><span class="theme-kind">${kind.label}</span>${sources}</span>
+              </span>
+              <span class="chev">${svg(ICON.chevron, 16)}</span>
+            </button></div>`;
+        }).join('')}</div>
         <p class="muted small">Rapprochements proposés à titre d'étude. Chaque tradition lit et interprète ces textes à sa manière.</p>
         <div class="list">${row({ action: 'sources', title: 'Sources et licences des textes' })}${row({ action: 'install', title: "Installer l'app sur votre téléphone", icon: ICON.download })}</div>`,
     };
@@ -820,8 +856,9 @@ window.addEventListener('beforeinstallprompt', (event) => {
 function showLoading(message, fraction = null) {
   app.innerHTML = `
     <div class="loading">
-      <div class="loading-mark">${svg(ICON.read, 40)}</div>
+      <img class="loading-mark" src="icons/icon-192.png" alt="" width="88" height="88">
       <h1>Bible</h1>
+      <p class="loading-sub">Bible, Torah et Coran : lire, chercher, rapprocher</p>
       <p>${esc(message)}</p>
       ${fraction === null ? '' : `<div class="progress"><span style="width:${Math.round(fraction * 100)}%"></span></div>`}
     </div>`;

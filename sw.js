@@ -20,6 +20,11 @@ const SHELL = [
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/apple-touch-icon.png',
+  'fonts/eb-garamond-latin-400-normal.woff2',
+  'fonts/eb-garamond-latin-400-italic.woff2',
+  'fonts/eb-garamond-latin-600-normal.woff2',
+  'fonts/amiri-arabic-400-normal.woff2',
+  'fonts/frank-ruhl-libre-hebrew-400-normal.woff2',
 ];
 
 self.addEventListener('install', (event) => {
@@ -60,7 +65,13 @@ self.addEventListener('fetch', (event) => {
     const cached = await caches.match(event.request, { ignoreSearch: true });
     if (cached) return cached;
     try {
-      return await fetch(event.request);
+      const response = await fetch(event.request);
+      // Les fichiers chargés à la demande (polices…) sont gardés pour la prochaine fois hors ligne.
+      if (response.ok) {
+        const copy = response.clone();
+        event.waitUntil(caches.open(SHELL_CACHE).then((cache) => cache.put(event.request, copy)));
+      }
+      return response;
     } catch (error) {
       if (event.request.mode === 'navigate') {
         const home = await caches.match('index.html');
