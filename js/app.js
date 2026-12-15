@@ -306,7 +306,7 @@ const SCREENS = {
       actions: `
         <label class="select-wrap"><span class="sr-only">Traduction</span>
           <select data-change="translation">${store.bibleTranslations.map((x) =>
-            `<option value="${esc(x.id)}" ${x.id === store.translationId ? 'selected' : ''}>${esc(x.id)}</option>`).join('')}
+            `<option value="${esc(x.id)}" title="${esc(x.name)}" ${x.id === store.translationId ? 'selected' : ''}>${esc(store.languageBadge(x))}</option>`).join('')}
           </select>
         </label>`,
       body: `

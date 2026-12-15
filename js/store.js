@@ -5,6 +5,8 @@ import {
 
 const SCHEMA_VERSION = 4;
 
+const LANGUAGE_BADGES = { fr: 'FR', en: 'ENG', la: 'LAT', he: 'HÉB', ar: 'AR' };
+
 /** Versets du jour : passages connus, d'un seul verset, numérotés de la même façon dans les trois traductions
  *  (Psaumes en numérotation hébraïque, convertie pour la Vulgate). */
 const VERSES_OF_THE_DAY = [
@@ -114,6 +116,14 @@ export class Store {
   }
 
   // --- Lecture ---
+
+  /** Abréviation de la langue d'une traduction (FR, ENG, LAT), affichée dans le sélecteur.
+   *  Si deux traductions bibliques ont la même langue, on ajoute leur sigle pour les distinguer. */
+  languageBadge(t) {
+    const code = LANGUAGE_BADGES[t.language] ?? t.language.toUpperCase();
+    const same = this.bibleTranslations.filter((x) => x.language === t.language).length > 1;
+    return same ? `${code} ${t.id}` : code;
+  }
 
   get bibleTranslations() { return this.translations.filter((t) => t.corpus === 'bible'); }
   translationsOf(corpus) { return this.translations.filter((t) => t.corpus === corpus); }
