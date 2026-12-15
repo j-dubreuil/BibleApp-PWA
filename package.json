@@ -1,0 +1,17 @@
+{
+  "name": "bibleapp-pwa",
+  "private": true,
+  "description": "Version web installable (PWA) de l'app Bible",
+  "type": "module",
+  "scripts": {
+    "assemble": "node tools/assemble.mjs",
+    "serve": "node tools/serve.mjs dist 8080",
+    "test": "node tools/smoke-test.mjs"
+  },
+  "dependencies": {
+    "@sqlite.org/sqlite-wasm": "^3.46.0-build1"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

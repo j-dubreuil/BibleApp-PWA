@@ -1,0 +1,415 @@
+{
+  "_lisez_moi": [
+    "Fiches sur les courants chrétiens, affichées dans l'onglet « Traditions ».",
+    "Toutes les fiches suivent le même modèle et le même ton : chaque courant est décrit comme il se décrit lui-même, sans classement.",
+    "presence : chiffre, source et année. Ces chiffres changent : à mettre à jour régulièrement.",
+    "debate : seulement pour les groupes dont l'appartenance au christianisme est débattue ; les deux points de vue y sont présentés.",
+    "translation_ids : traductions de l'app liées à ce courant (codes de translations.json).",
+    "Texte de départ rédigé avec Claude : à faire relire par des membres de chaque tradition avant publication."
+  ],
+  "categories": [
+    {
+      "id": "anciennes",
+      "title": "Églises anciennes",
+      "intro": "Elles se rattachent directement aux premières communautés chrétiennes et se sont séparées au fil des conciles et des siècles."
+    },
+    {
+      "id": "reforme",
+      "title": "Églises issues de la Réforme (XVIe siècle)",
+      "intro": "Nées en Europe au XVIe siècle, en rupture avec l'Église de Rome, autour de la Bible comme seule autorité en matière de foi."
+    },
+    {
+      "id": "protestantes",
+      "title": "Mouvements protestants plus récents",
+      "intro": "Apparus entre le XVIIe et le XXe siècle, souvent lors de réveils religieux. Le mouvement évangélique traverse plusieurs d'entre eux."
+    },
+    {
+      "id": "debattus",
+      "title": "Groupes dont l'appartenance au christianisme est débattue",
+      "intro": "Ces groupes se présentent comme chrétiens. Mais la plupart des Églises ne les reconnaissent pas comme tels, car ils s'écartent de points centraux des credos communs, notamment la Trinité. Les deux points de vue sont présentés dans chaque fiche."
+    }
+  ],
+  "traditions": [
+    {
+      "id": "catholique",
+      "category": "anciennes",
+      "name": "Catholiques",
+      "short": "La plus grande Église chrétienne, unie autour du pape, évêque de Rome.",
+      "origin": "Se considère en continuité directe avec l'Église des apôtres, en particulier de Pierre, dont le pape est vu comme le successeur. La séparation avec les Églises d'Orient date de 1054.",
+      "organization": "Le pape et les évêques en communion avec lui. Outre l'Église latine, elle comprend 23 Églises catholiques orientales, qui ont leurs propres rites.",
+      "bible": {
+        "books": "73 livres (46 pour l'Ancien Testament, 27 pour le Nouveau)",
+        "canon": "Inclut les livres deutérocanoniques (Tobie, Judith, Sagesse, Siracide, Baruch, Maccabées…). Liste fixée au concile de Trente en 1546.",
+        "translations": ["Bible de Jérusalem", "Traduction officielle liturgique (AELF, 2013)", "TOB (traduction œcuménique)"]
+      },
+      "practices": [
+        "Sept sacrements, dont le baptême, l'eucharistie (la messe) et la confession",
+        "Baptême des enfants",
+        "Prêtres célibataires dans l'Église latine",
+        "Vénération de Marie et des saints"
+      ],
+      "distinctives": [
+        "L'autorité du pape et des conciles pour interpréter l'Écriture, avec la Tradition",
+        "La présence réelle du Christ dans l'eucharistie (transsubstantiation)"
+      ],
+      "in_app": "La Vulgate clémentine de l'app (1592) a été la Bible latine officielle de l'Église catholique jusqu'à la Néo-Vulgate de 1979.",
+      "translation_ids": ["VUC"],
+      "presence": {
+        "figure": "Environ 1,42 milliard de baptisés",
+        "source": "Annuaire pontifical 2026 (chiffres de fin 2024)",
+        "year": "2026"
+      }
+    },
+    {
+      "id": "orthodoxe",
+      "category": "anciennes",
+      "name": "Orthodoxes",
+      "short": "Famille d'Églises d'Orient (grecque, russe, roumaine, serbe…) qui partagent la même foi et la même liturgie.",
+      "origin": "Se considère, elle aussi, en continuité directe avec l'Église des apôtres. Séparée de Rome en 1054 ; les excommunications réciproques ont été levées en 1965.",
+      "organization": "Des Églises autonomes (« autocéphales ») dirigées par leurs patriarches ou archevêques. Le patriarche de Constantinople a une primauté d'honneur, sans autorité sur les autres Églises.",
+      "bible": {
+        "books": "Un Ancien Testament un peu plus large que celui des catholiques",
+        "canon": "L'Ancien Testament suit la Bible grecque (la Septante) : il ajoute notamment 3 Esdras, 3 Maccabées, la Prière de Manassé et le Psaume 151, selon les Églises.",
+        "translations": ["Pas de traduction orthodoxe unique en français", "La Bible d'Alexandrie (traduction de la Septante)", "TOB (édition de 2010, avec les livres propres aux orthodoxes)"]
+      },
+      "practices": [
+        "Sacrements appelés « mystères »",
+        "Baptême par triple immersion, suivi aussitôt de la chrismation et de la communion, même pour les nourrissons",
+        "La Divine Liturgie et la vénération des icônes",
+        "Les prêtres peuvent être mariés s'ils l'étaient avant l'ordination ; les évêques sont choisis parmi les moines"
+      ],
+      "distinctives": [
+        "L'autorité des sept premiers conciles et des Pères de l'Église",
+        "Le salut compris comme « divinisation » : l'union de l'être humain avec Dieu"
+      ],
+      "in_app": "La numérotation des Psaumes de la Vulgate vient de la Bible grecque, toujours utilisée dans la liturgie orthodoxe : le Psaume 22 « Le Seigneur est mon berger » y correspond au Psaume 23 des Bibles protestantes.",
+      "translation_ids": [],
+      "presence": {
+        "figure": "Environ 260 millions, Églises orthodoxes orientales comprises",
+        "source": "Pew Research Center",
+        "year": "2017"
+      }
+    },
+    {
+      "id": "orientales",
+      "category": "anciennes",
+      "name": "Églises orthodoxes orientales",
+      "short": "Églises copte, éthiopienne, érythréenne, arménienne, syriaque et malankare (Inde), parmi les plus anciennes du monde.",
+      "origin": "Elles n'ont pas accepté la définition du concile de Chalcédoine (451) sur les deux natures du Christ, et se sont ainsi séparées des Églises qui deviendront catholique et orthodoxe.",
+      "organization": "Six Églises indépendantes en communion entre elles, chacune avec son patriarche ou catholicos.",
+      "bible": {
+        "books": "Variable selon les Églises",
+        "canon": "Le canon éthiopien est le plus large du monde chrétien : 81 livres, dont le Livre d'Hénoch et le Livre des Jubilés.",
+        "translations": ["Bibles en copte, guèze, arménien et syriaque", "En français, les fidèles utilisent le plus souvent des traductions catholiques ou œcuméniques"]
+      },
+      "practices": [
+        "Liturgies très anciennes, célébrées en copte, guèze, arménien ou syriaque",
+        "De nombreux jours de jeûne dans l'année",
+        "Baptême des enfants"
+      ],
+      "distinctives": [
+        "Le Christ a une seule nature, à la fois divine et humaine (« miaphysisme »)",
+        "Des dialogues récents avec les catholiques et les orthodoxes ont largement rapproché les positions sur ce point"
+      ],
+      "in_app": "",
+      "translation_ids": [],
+      "presence": {
+        "figure": "Environ 60 à 70 millions, dont deux tiers en Éthiopie",
+        "source": "The Christian Century",
+        "year": "estimation récente"
+      }
+    },
+    {
+      "id": "lutherien",
+      "category": "reforme",
+      "name": "Luthériens",
+      "short": "Les héritiers directs de Martin Luther, très présents en Allemagne, en Scandinavie et aujourd'hui en Afrique.",
+      "origin": "1517 : Martin Luther, moine et professeur à Wittenberg (Allemagne), publie 95 thèses contre la vente des indulgences. Sa foi est résumée dans la Confession d'Augsbourg (1530).",
+      "organization": "Églises nationales ou régionales, souvent dirigées par des évêques ou des synodes. La plupart sont réunies dans la Fédération luthérienne mondiale.",
+      "bible": {
+        "books": "66 livres",
+        "canon": "Luther a placé les livres deutérocanoniques à part, comme « utiles et bons à lire » mais sans la même autorité.",
+        "translations": ["La Bible de Luther (en allemand, 1534)", "En français : Segond, Nouvelle Bible Segond, TOB"]
+      },
+      "practices": [
+        "Deux sacrements : le baptême et la sainte cène",
+        "Baptême des enfants",
+        "Une liturgie proche de la messe, avec beaucoup de chant (cantiques, chorals)"
+      ],
+      "distinctives": [
+        "Le salut par la grâce seule, reçue par la foi seule",
+        "La Bible comme seule autorité en matière de foi",
+        "La présence réelle du Christ dans la cène"
+      ],
+      "in_app": "",
+      "translation_ids": [],
+      "presence": {
+        "figure": "Environ 78 millions dans les Églises de la Fédération luthérienne mondiale",
+        "source": "Fédération luthérienne mondiale",
+        "year": "2023"
+      }
+    },
+    {
+      "id": "reforme",
+      "category": "reforme",
+      "name": "Réformés et presbytériens",
+      "short": "Le protestantisme issu de Zwingli et de Calvin, majoritaire parmi les protestants français.",
+      "origin": "Ulrich Zwingli à Zurich (à partir de 1519), puis Jean Calvin à Genève (Institution de la religion chrétienne, 1536). John Knox fonde l'Église presbytérienne d'Écosse en 1560.",
+      "organization": "Pas d'évêques : chaque Église est conduite par des conseils élus de pasteurs et de laïcs, réunis en synodes (régime « presbytérien-synodal »). En France, l'Église protestante unie réunit réformés et luthériens depuis 2013.",
+      "bible": {
+        "books": "66 livres",
+        "canon": "Les livres deutérocanoniques ne font pas partie de la Bible.",
+        "translations": ["Bible d'Olivétan (1535), première Bible protestante en français", "Louis Segond (1910), Nouvelle Bible Segond (2002)"]
+      },
+      "practices": [
+        "Deux sacrements : le baptême et la cène",
+        "Baptême des enfants",
+        "Des temples sobres, centrés sur la prédication de la Bible"
+      ],
+      "distinctives": [
+        "La souveraineté de Dieu et le salut par la grâce seule",
+        "La présence spirituelle du Christ dans la cène"
+      ],
+      "in_app": "La Louis Segond de l'app est l'œuvre de Louis Segond, pasteur et professeur à Genève : Bible complète publiée en 1880, révisée en 1910.",
+      "translation_ids": ["LSG"],
+      "presence": {
+        "figure": "Environ 100 millions dans les Églises de la Communion mondiale d'Églises réformées",
+        "source": "Communion mondiale d'Églises réformées",
+        "year": "chiffre revendiqué"
+      }
+    },
+    {
+      "id": "anglican",
+      "category": "reforme",
+      "name": "Anglicans",
+      "short": "L'Église d'Angleterre et les Églises qui en sont issues dans le monde, souvent décrites comme une « voie moyenne » entre catholicisme et protestantisme.",
+      "origin": "1534 : l'Acte de suprématie fait du roi Henri VIII le chef de l'Église d'Angleterre, séparée de Rome. L'archevêque Thomas Cranmer rédige le Livre de la prière commune (1549).",
+      "organization": "Des Églises autonomes dirigées par des évêques. L'archevêque de Canterbury est le « premier parmi ses pairs » de la Communion anglicane. En 2026, des Églises réunies dans le GAFCON ont créé un Conseil anglican mondial distinct.",
+      "bible": {
+        "books": "66 livres, plus les deutérocanoniques en lecture",
+        "canon": "Les livres deutérocanoniques sont lus « pour l'exemple de vie et l'instruction des mœurs », mais pas pour établir une doctrine (6e des 39 Articles).",
+        "translations": ["La King James Version (1611) en anglais", "En français : Segond, TOB, Bible de Jérusalem"]
+      },
+      "practices": [
+        "Deux sacrements principaux (baptême, eucharistie) et d'autres rites (confirmation, mariage…)",
+        "Baptême des enfants",
+        "Une liturgie commune, inspirée du Livre de la prière commune",
+        "Ordination des femmes dans de nombreuses Églises"
+      ],
+      "distinctives": [
+        "Écriture, tradition et raison comme sources de la foi",
+        "Une grande diversité interne, du plus catholique au plus évangélique"
+      ],
+      "in_app": "",
+      "translation_ids": [],
+      "presence": {
+        "figure": "Environ 85 à 110 millions selon les estimations",
+        "source": "Communion anglicane (85 millions) ; autres estimations jusqu'à 110 millions",
+        "year": "2025-2026"
+      }
+    },
+    {
+      "id": "baptiste",
+      "category": "protestantes",
+      "name": "Baptistes",
+      "short": "Des Églises qui baptisent uniquement les croyants qui en font la demande, par immersion complète.",
+      "origin": "1609 : à Amsterdam, des exilés anglais menés par John Smyth et Thomas Helwys fondent la première Église baptiste.",
+      "organization": "Chaque Église locale est autonome et se gouverne elle-même ; elles s'associent en unions ou conventions.",
+      "bible": {
+        "books": "66 livres",
+        "canon": "Les livres deutérocanoniques ne font pas partie de la Bible.",
+        "translations": ["En français : Segond 21, Colombe, Nouvelle Bible Segond"]
+      },
+      "practices": [
+        "Baptême des croyants, par immersion, et non des nourrissons",
+        "La cène, comprise comme un mémorial",
+        "Une grande place pour la prédication et la lecture personnelle de la Bible"
+      ],
+      "distinctives": [
+        "L'Église comme communauté de croyants engagés personnellement",
+        "Une défense historique de la liberté religieuse et de la séparation des Églises et de l'État"
+      ],
+      "in_app": "",
+      "translation_ids": [],
+      "presence": {
+        "figure": "Environ 53 millions de baptisés dans les Églises de l'Alliance baptiste mondiale, qui réunit environ la moitié des baptistes",
+        "source": "Alliance baptiste mondiale",
+        "year": "2025"
+      }
+    },
+    {
+      "id": "methodiste",
+      "category": "protestantes",
+      "name": "Méthodistes",
+      "short": "Nés d'un mouvement de réveil au sein de l'Église d'Angleterre, autour de John et Charles Wesley.",
+      "origin": "1738-1739 : John Wesley lance en Angleterre un mouvement de prédication itinérante. Ses communautés se séparent peu à peu de l'Église d'Angleterre à partir de 1784.",
+      "organization": "Variable : des conférences annuelles, parfois avec des évêques (comme aux États-Unis).",
+      "bible": {
+        "books": "66 livres",
+        "canon": "Les livres deutérocanoniques ne font pas partie de la Bible.",
+        "translations": ["En français : Segond, Nouvelle Bible Segond, TOB"]
+      },
+      "practices": [
+        "Deux sacrements : le baptême et la cène",
+        "Baptême des enfants",
+        "Une forte tradition de cantiques (Charles Wesley en a écrit des milliers)"
+      ],
+      "distinctives": [
+        "La grâce de Dieu offerte à tous, et la recherche de la sainteté dans la vie quotidienne",
+        "Un fort engagement social (éducation, lutte contre la pauvreté)"
+      ],
+      "in_app": "",
+      "translation_ids": [],
+      "presence": {
+        "figure": "Environ 80 millions selon le Conseil méthodiste mondial (dont environ 40 millions de membres inscrits)",
+        "source": "Conseil méthodiste mondial",
+        "year": "chiffre revendiqué"
+      }
+    },
+    {
+      "id": "pentecotiste",
+      "category": "protestantes",
+      "name": "Pentecôtistes",
+      "short": "Le courant qui a le plus grandi au XXe siècle, centré sur l'action du Saint-Esprit.",
+      "origin": "1906 : le réveil d'Azusa Street à Los Angeles, mené par le pasteur William J. Seymour, après de premières expériences à Topeka (Kansas) en 1901.",
+      "organization": "Très variable : grandes dénominations (comme les Assemblées de Dieu, fondées en 1914) et nombreuses Églises indépendantes.",
+      "bible": {
+        "books": "66 livres",
+        "canon": "Les livres deutérocanoniques ne font pas partie de la Bible.",
+        "translations": ["En français : Segond 21, Louis Segond, Bible du Semeur"]
+      },
+      "practices": [
+        "Baptême des croyants, en général par immersion",
+        "Un culte expressif : louange, prière à haute voix, imposition des mains",
+        "Les dons de l'Esprit : parler en langues, prière pour la guérison, prophétie"
+      ],
+      "distinctives": [
+        "Le « baptême dans le Saint-Esprit », une expérience distincte de la conversion",
+        "Le mouvement « charismatique » a diffusé ces pratiques dans d'autres Églises, y compris catholique, à partir des années 1960"
+      ],
+      "in_app": "",
+      "translation_ids": [],
+      "presence": {
+        "figure": "Environ 279 millions de pentecôtistes, et 305 millions de chrétiens « charismatiques » dans d'autres Églises",
+        "source": "Pew Research Center (estimations du Center for the Study of Global Christianity)",
+        "year": "2011"
+      }
+    },
+    {
+      "id": "evangelique",
+      "category": "protestantes",
+      "name": "Évangéliques",
+      "short": "Un mouvement qui traverse plusieurs Églises (baptistes, pentecôtistes, mais aussi certains anglicans, réformés ou méthodistes).",
+      "origin": "Les réveils religieux du XVIIIe siècle en Grande-Bretagne et en Amérique du Nord. L'Alliance évangélique est fondée à Londres en 1846.",
+      "organization": "Pas d'organisation unique : des Églises de toutes dénominations, réunies dans des alliances nationales (en France, le Conseil national des évangéliques de France).",
+      "bible": {
+        "books": "66 livres",
+        "canon": "Les livres deutérocanoniques ne font pas partie de la Bible.",
+        "translations": ["En français : Segond 21 (2007), Bible du Semeur (1992), Colombe"]
+      },
+      "practices": [
+        "Lecture personnelle et quotidienne de la Bible",
+        "Le plus souvent, baptême des croyants",
+        "Engagement à annoncer l'Évangile (évangélisation, missions)"
+      ],
+      "distinctives": [
+        "Quatre traits retenus par l'historien David Bebbington : la conversion personnelle, l'autorité de la Bible, la place centrale de la croix du Christ, l'engagement actif"
+      ],
+      "in_app": "",
+      "translation_ids": [],
+      "presence": {
+        "figure": "Plus de 600 millions selon l'Alliance évangélique mondiale (chiffre qui recoupe ceux des baptistes et des pentecôtistes)",
+        "source": "Alliance évangélique mondiale",
+        "year": "chiffre revendiqué"
+      }
+    },
+    {
+      "id": "temoins-jehovah",
+      "category": "debattus",
+      "name": "Témoins de Jéhovah",
+      "short": "Un mouvement connu pour sa prédication de porte en porte, qui se réfère uniquement à la Bible.",
+      "origin": "Années 1870 : Charles Taze Russell réunit à Pittsburgh (États-Unis) un groupe d'« Étudiants de la Bible ». Le nom de Témoins de Jéhovah est adopté en 1931.",
+      "organization": "Un Collège central, basé à Warwick (État de New York), dirige l'ensemble des congrégations.",
+      "bible": {
+        "books": "66 livres",
+        "canon": "Les livres deutérocanoniques ne font pas partie de la Bible.",
+        "translations": ["Leur propre traduction : la Traduction du monde nouveau"]
+      },
+      "practices": [
+        "Prédication de porte en porte et dans les lieux publics",
+        "Baptême des croyants par immersion",
+        "Une seule célébration par an, le Mémorial de la mort du Christ",
+        "Pas de fêtes de Noël ni d'anniversaires ; refus des transfusions sanguines ; neutralité politique"
+      ],
+      "distinctives": [
+        "Jéhovah est le seul vrai Dieu ; Jésus est son Fils, sa première création, mais pas Dieu tout-puissant",
+        "L'esprit saint est la force agissante de Dieu, et non une personne"
+      ],
+      "debate": {
+        "self": "Ils se considèrent comme des chrétiens qui reviennent à l'enseignement de Jésus et des premiers disciples, en s'appuyant sur la Bible seule.",
+        "others": "Ils rejettent la Trinité et la divinité du Christ, définies aux conciles de Nicée (325) et de Constantinople (381) et reconnues par les catholiques, les orthodoxes et la plupart des protestants. Ils ne sont pas membres du Conseil œcuménique des Églises, et la plupart des Églises ne reconnaissent pas leur baptême."
+      },
+      "in_app": "",
+      "translation_ids": [],
+      "presence": {
+        "figure": "Environ 9,2 millions de « proclamateurs » ; 20,6 millions de personnes au Mémorial annuel",
+        "source": "Rapport mondial des Témoins de Jéhovah, année de service 2025",
+        "year": "2025"
+      }
+    },
+    {
+      "id": "saints-derniers-jours",
+      "category": "debattus",
+      "name": "Église de Jésus-Christ des saints des derniers jours",
+      "short": "Souvent appelée « mormone », un terme que l'Église demande depuis 2018 de ne plus employer.",
+      "origin": "1830 : Joseph Smith fonde l'Église dans l'État de New York, après la publication du Livre de Mormon. Elle s'installe à Salt Lake City (Utah) en 1847.",
+      "organization": "Un président, considéré comme prophète, avec deux conseillers et le Collège des douze apôtres. Les responsables locaux sont des laïcs bénévoles.",
+      "bible": {
+        "books": "La Bible et trois autres livres d'Écritures",
+        "canon": "Outre la Bible, le Livre de Mormon, Doctrine et Alliances et la Perle de grand prix.",
+        "translations": ["En anglais, la King James Version"]
+      },
+      "practices": [
+        "Baptême à partir de 8 ans, par immersion",
+        "Des temples réservés à des rites particuliers (mariage pour l'éternité, baptême pour les défunts)",
+        "La « Parole de Sagesse » : ni alcool, ni tabac, ni café, ni thé",
+        "Des dizaines de milliers de jeunes missionnaires dans le monde"
+      ],
+      "distinctives": [
+        "Dieu le Père, Jésus-Christ et le Saint-Esprit sont trois êtres distincts, unis dans un même but",
+        "L'Église se présente comme le rétablissement de l'Église fondée par Jésus"
+      ],
+      "debate": {
+        "self": "Ses membres se considèrent comme chrétiens, centrés sur Jésus-Christ, Sauveur du monde. Elle ne se présente ni comme catholique, ni comme protestante, mais comme l'Église du Christ rétablie.",
+        "others": "Sa conception de Dieu diffère de la Trinité des credos de Nicée et de Constantinople, et elle ajoute d'autres Écritures à la Bible. Elle n'est pas membre du Conseil œcuménique des Églises ; l'Église catholique a déclaré en 2001 que son baptême n'était pas valide, et la plupart des autres Églises ne le reconnaissent pas non plus."
+      },
+      "in_app": "",
+      "translation_ids": [],
+      "presence": {
+        "figure": "17 887 212 membres inscrits au 31 décembre 2025",
+        "source": "Rapport statistique 2025 de l'Église",
+        "year": "2026"
+      }
+    }
+  ],
+  "timeline": [
+    {"year": 30, "label": "vers 30", "title": "Mort de Jésus et premières communautés", "detail": "Les disciples de Jésus forment les premières communautés chrétiennes, à Jérusalem puis dans tout l'Empire romain.", "kind": "fondation", "traditions": []},
+    {"year": 325, "label": "325", "title": "Concile de Nicée", "detail": "Premier concile œcuménique : il définit la foi en un Dieu Père, Fils et Saint-Esprit (credo de Nicée, complété à Constantinople en 381).", "kind": "concile", "traditions": ["catholique", "orthodoxe", "orientales"]},
+    {"year": 451, "label": "451", "title": "Concile de Chalcédoine", "detail": "Il affirme que le Christ a deux natures, divine et humaine. Les Églises orthodoxes orientales n'acceptent pas cette formule.", "kind": "separation", "traditions": ["orientales"]},
+    {"year": 1054, "label": "1054", "title": "Séparation de Rome et de Constantinople", "detail": "Excommunications réciproques entre le légat du pape et le patriarche de Constantinople : naissance de deux Églises, catholique et orthodoxe.", "kind": "separation", "traditions": ["catholique", "orthodoxe"]},
+    {"year": 1517, "label": "1517", "title": "Les 95 thèses de Luther", "detail": "Martin Luther conteste la vente des indulgences : c'est le début de la Réforme protestante.", "kind": "separation", "traditions": ["lutherien"]},
+    {"year": 1519, "label": "1519-1536", "title": "Zwingli puis Calvin", "detail": "La Réforme gagne Zurich, puis Genève, d'où naît le protestantisme réformé.", "kind": "fondation", "traditions": ["reforme"]},
+    {"year": 1534, "label": "1534", "title": "Naissance de l'Église d'Angleterre", "detail": "L'Acte de suprématie sépare l'Église d'Angleterre de Rome.", "kind": "separation", "traditions": ["anglican"]},
+    {"year": 1546, "label": "1546", "title": "Concile de Trente : le canon catholique", "detail": "Le concile fixe la liste des 73 livres de la Bible catholique, deutérocanoniques compris.", "kind": "concile", "traditions": ["catholique"]},
+    {"year": 1609, "label": "1609", "title": "Première Église baptiste", "detail": "Fondée à Amsterdam par des exilés anglais.", "kind": "fondation", "traditions": ["baptiste"]},
+    {"year": 1738, "label": "1738-1739", "title": "Début du méthodisme", "detail": "Après une expérience de conversion (1738), John Wesley commence à prêcher en plein air en Angleterre (1739).", "kind": "fondation", "traditions": ["methodiste", "evangelique"]},
+    {"year": 1830, "label": "1830", "title": "Fondation de l'Église de Jésus-Christ des saints des derniers jours", "detail": "Par Joseph Smith, dans l'État de New York.", "kind": "fondation", "traditions": ["saints-derniers-jours"]},
+    {"year": 1846, "label": "1846", "title": "Alliance évangélique", "detail": "Des protestants de plusieurs Églises s'unissent à Londres.", "kind": "fondation", "traditions": ["evangelique"]},
+    {"year": 1870, "label": "années 1870", "title": "Les Étudiants de la Bible", "detail": "Groupe réuni par Charles Taze Russell à Pittsburgh ; il prend en 1931 le nom de Témoins de Jéhovah.", "kind": "fondation", "traditions": ["temoins-jehovah"]},
+    {"year": 1906, "label": "1906", "title": "Réveil d'Azusa Street", "detail": "À Los Angeles, naissance du mouvement pentecôtiste.", "kind": "fondation", "traditions": ["pentecotiste"]},
+    {"year": 1948, "label": "1948", "title": "Conseil œcuménique des Églises", "detail": "Fondé à Amsterdam : il réunit aujourd'hui la plupart des Églises orthodoxes, anglicanes et protestantes historiques (l'Église catholique n'en est pas membre mais y collabore).", "kind": "rapprochement", "traditions": ["orthodoxe", "orientales", "lutherien", "reforme", "anglican", "methodiste"]},
+    {"year": 1962, "label": "1962-1965", "title": "Concile Vatican II", "detail": "L'Église catholique s'ouvre au dialogue avec les autres Églises chrétiennes.", "kind": "concile", "traditions": ["catholique"]},
+    {"year": 1965, "label": "1965", "title": "Levée des excommunications de 1054", "detail": "Le pape Paul VI et le patriarche Athénagoras lèvent les excommunications réciproques.", "kind": "rapprochement", "traditions": ["catholique", "orthodoxe"]},
+    {"year": 1999, "label": "1999", "title": "Déclaration commune sur la justification", "detail": "Catholiques et luthériens s'accordent sur la question qui avait été au cœur de la Réforme : comment l'être humain est sauvé.", "kind": "rapprochement", "traditions": ["catholique", "lutherien"]}
+  ]
+}

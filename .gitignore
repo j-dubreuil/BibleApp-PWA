@@ -1,0 +1,6 @@
+node_modules/
+dist/
+vendor/
+*.sqlite
+smoke-failure.png
+.DS_Store
