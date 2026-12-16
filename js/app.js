@@ -266,7 +266,7 @@ const SCREENS = {
           <button class="discover-card" data-action="homeTimeline">
             <span class="discover-icon">${svg(ICON.calendar, 24)}</span>
             <span class="discover-title">Frise chronologique</span>
-            <span class="small muted">Séparations et rapprochements des Églises</span>
+            <span class="small muted">Histoire des Églises, de la Torah et du Coran</span>
           </button>
           <button class="discover-card" data-action="homeCanon">
             <span class="discover-icon">${svg(ICON.books, 24)}</span>
@@ -598,16 +598,32 @@ const SCREENS = {
     };
   },
 
-  async timeline() {
+  async timeline(route) {
     const data = store.traditions;
-    const icon = { separation: ICON.split, concile: 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20a6 6 0 0 1 12 0M10 20a6 6 0 0 1 12 0', rapprochement: ICON.merge };
+    const icon = {
+      separation: ICON.split,
+      concile: 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20a6 6 0 0 1 12 0M10 20a6 6 0 0 1 12 0',
+      rapprochement: ICON.merge,
+      texte: ICON.read,
+      evenement: 'M4 22V4M4 4h13l-2 4 2 4H4',
+    };
+    const filter = route.filter ?? 'tout';
+    const corpusOf = (e) => e.corpus ?? 'christianisme';
+    const label = { christianisme: 'Christianisme', torah: 'Torah', coran: 'Coran' };
+    const events = (data?.timeline ?? []).filter((e) => filter === 'tout' || corpusOf(e) === filter);
     return {
       title: 'Frise chronologique',
-      body: `<ol class="timeline">${(data?.timeline ?? []).map((e) => `
+      body: `
+        <div class="segmented four" role="tablist" aria-label="Afficher">
+          ${[['tout', 'Tout'], ['christianisme', 'Christianisme'], ['torah', 'Torah'], ['coran', 'Coran']].map(([id, text]) => `
+            <button role="tab" class="${filter === id ? 'active' : ''}" aria-selected="${filter === id}" data-action="timelineFilter" data-filter="${id}">${text}</button>`).join('')}
+        </div>
+        <ol class="timeline">${events.map((e) => `
         <li>
-          <span class="year">${esc(e.label)}</span>
+          <span class="year">${esc(e.label.replaceAll('J.-C.', 'J.\u2011C.'))}</span>
           <span class="dot">${svg(icon[e.kind] ?? 'M12 3l2 6h6l-5 4 2 7-5-4-5 4 2-7-5-4h6z', 14)}</span>
           <div>
+            ${e.corpus ? `<span class="source-mark corpus">${esc(label[e.corpus] ?? e.corpus)}</span>` : ''}
             <strong>${esc(e.title)}</strong>
             <p class="muted">${esc(e.detail)}</p>
             <div class="chips">${e.traditions.map((id) => {
@@ -893,6 +909,10 @@ const ACTIONS = {
   sources: () => push({ name: 'sources' }),
   canon: () => push({ name: 'canon' }),
   timeline: () => push({ name: 'timeline' }),
+  timelineFilter: (el) => {
+    current().filter = el.dataset.filter;
+    render();
+  },
   tradition: (el) => push({ name: 'tradition', id: el.dataset.id }),
   install: () => push({ name: 'install' }),
   resume: () => {

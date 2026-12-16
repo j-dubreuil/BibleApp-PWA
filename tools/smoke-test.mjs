@@ -126,6 +126,11 @@ try {
     await tab('Traditions');
     await page.locator('[data-action="timeline"]').click();
     await page.locator('.timeline li').first().waitFor();
+    await page.locator('[data-action="timelineFilter"][data-filter="coran"]').click();
+    await page.getByText("L'Hégire").waitFor();
+    if (await page.getByText('Concile de Nicée').count()) throw new Error('filtre Coran sans effet');
+    await page.locator('[data-action="timelineFilter"][data-filter="tout"]').click();
+    await page.getByText('Concile de Nicée').waitFor();
     await shot('9-frise');
     await page.emulateMedia({ colorScheme: 'dark' });
     await tab('Lire');
