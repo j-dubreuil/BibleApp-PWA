@@ -41,7 +41,7 @@ Les mises à jour s'installent d'elles-mêmes à l'ouverture suivante quand le t
 
 1. télécharge les textes sources (eBible.org, Tanzil) et construit `bible.sqlite` ;
 2. installe SQLite WebAssembly et assemble le site dans `dist/` (`tools/assemble.mjs`) ;
-3. teste le site dans Chromium avec Playwright (`tools/smoke-test.mjs`), y compris hors ligne, et garde des captures d'écran des principaux écrans (artefact « captures » de l'exécution) ;
+3. teste le site dans Chromium avec Playwright (`tools/smoke-test.mjs`), y compris hors ligne et avec une recherche tapée lettre par lettre sur un processeur ralenti (comme un téléphone), et garde des captures d'écran des principaux écrans (artefact « captures » de l'exécution) ;
 4. publie sur GitHub Pages.
 
 **Réglage à faire une fois :** *Settings → Pages → Build and deployment → Source : GitHub Actions*.

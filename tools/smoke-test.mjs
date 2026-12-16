@@ -64,6 +64,26 @@ try {
     await shot('3-recherche');
   });
 
+  await step('recherche lettre par lettre sur un téléphone lent (processeur ralenti 6 fois)', async () => {
+    const field = 'input[data-input="search"]';
+    const cdp = await context.newCDPSession(page);
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 6 });
+    await page.fill(field, '');
+    await page.type(field, 'dieu', { delay: 350 });
+    const t0 = Date.now();
+    await page.locator('#search-results .searching, #search-results .hit').first().waitFor({ timeout: 2000 });
+    await page.waitForFunction(
+      () => !document.querySelector('#search-results.stale') && /^dieu$/i.test(document.querySelector('#search-results mark')?.textContent ?? ''),
+      null, { timeout: 20_000 },
+    );
+    console.log(`  résultats affichés ${Date.now() - t0} ms après la dernière lettre`);
+    await page.fill(field, 'd');
+    await page.getByText('Tapez au moins 2 lettres.').waitFor({ timeout: 5000 });
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+    await page.fill(field, 'lumiere');
+    await page.locator('.hit mark').first().waitFor();
+  });
+
   await step('sélection de versets et récits en commun', async () => {
     await page.locator('.hit').first().click();
     await page.locator('[data-action="books"]').click();

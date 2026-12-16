@@ -1,7 +1,7 @@
 // Interface de la version web : onglets, navigation, écrans.
 // Mêmes écrans que les apps iPhone (SwiftUI) et Android (Compose).
 import { Database } from './db.js';
-import { Store } from './store.js';
+import { Store, COUNT_CAP } from './store.js';
 import {
   esc, highlight, fold, SearchQuery, passage, overlaps, isInTorah, writing, TextContext,
 } from './text-tools.js';
@@ -668,6 +668,24 @@ const SCREENS = {
 
 let searchTimer = null;
 
+/** Une recherche a du sens à partir de 2 lettres (ou d'une expression entre guillemets). */
+function tooShort(query) {
+  const trimmed = query.trim();
+  if (trimmed.startsWith('"')) return false;
+  const terms = SearchQuery.terms(trimmed);
+  return terms.length > 0 && terms.every((t) => [...t].length < 2);
+}
+
+const searching = '<p class="muted small searching">Recherche…</p>';
+
+function resultsCount(result, name) {
+  const total = result.capped ? `plus de ${COUNT_CAP.toLocaleString('fr-FR')}` : result.total;
+  const label = result.total > result.hits.length
+    ? `${result.hits.length} premiers résultats sur ${total}`
+    : `${result.total} résultat${result.total > 1 ? 's' : ''}`;
+  return name ? `${label} — ${name}` : label;
+}
+
 async function runSearch(route) {
   const box = document.getElementById('search-results');
   if (!box) return;
@@ -676,15 +694,22 @@ async function runSearch(route) {
     box.innerHTML = '<p class="muted small">Les accents et majuscules sont ignorés. Mettez des guillemets pour une expression exacte.</p>';
     return;
   }
-  const result = await store.search(SearchQuery.fts(query), store.translationId);
-  if (current() !== route || route.query !== query) return;
+  if (tooShort(query)) {
+    box.innerHTML = '<p class="muted small">Tapez au moins 2 lettres.</p>';
+    return;
+  }
+  if (!box.querySelector('.hit')) box.innerHTML = searching;
+  else box.classList.add('stale');
+  const result = await store.searchLatest(SearchQuery.fts(query), store.translationId);
+  if (!result || current() !== route || route.query !== query) return;
+  box.classList.remove('stale');
+  if (result.error) {
+    box.innerHTML = `<p class="muted">La recherche a échoué : ${esc(result.error)}</p>`;
+    return;
+  }
   const terms = SearchQuery.terms(query);
-  const name = store.currentTranslation?.name ?? '';
-  const count = result.total > result.hits.length
-    ? `${result.hits.length} premiers résultats sur ${result.total} — ${name}`
-    : `${result.total} résultat${result.total > 1 ? 's' : ''} — ${name}`;
   box.innerHTML = result.hits.length ? `
-    <p class="muted small">${esc(count)}</p>
+    <p class="muted small">${esc(resultsCount(result, store.currentTranslation?.name ?? ''))}</p>
     ${result.hits.map((h) => `
       <button class="hit" data-action="readAt" data-book="${esc(h.book)}" data-chapter="${h.chapter}" data-verse="${h.verse}">
         <span class="ref">${esc(h.bookName)} ${h.chapter}:${h.verse}</span>
@@ -751,10 +776,19 @@ async function runKeyword(route) {
     fts = SearchQuery.anyOf(forms);
     terms = forms;
   }
+  if (state.free.trim() && tooShort(state.free)) {
+    box.innerHTML = '<p class="muted small">Tapez au moins 2 lettres.</p>';
+    return;
+  }
   const key = `${route.corpus}|${state.target}|${state.free}|${[...state.active].join(',')}`;
   box.dataset.key = key;
-  const result = await store.search(fts, target.id, 50);
-  if (box.dataset.key !== key) return;
+  if (fts && !box.querySelector('.hit')) box.innerHTML = searching;
+  const result = await store.searchLatest(fts, target.id, 50);
+  if (!result || box.dataset.key !== key) return;
+  if (result.error) {
+    box.innerHTML = `<p class="muted">La recherche a échoué : ${esc(result.error)}</p>`;
+    return;
+  }
 
   if (!result.hits.length) {
     const hasQuery = state.free.trim() || state.active.size;
@@ -772,8 +806,7 @@ async function runKeyword(route) {
         ${other ? `<span class="muted ${companion.rtl ? 'rtl' : ''}" dir="${companion.rtl ? 'rtl' : 'ltr'}">${esc(other.text)}</span>` : ''}
       </div>`;
   }));
-  box.innerHTML = `<p class="muted small">${result.total > result.hits.length
-    ? `${result.hits.length} premiers résultats sur ${result.total}` : `${result.total} résultat${result.total > 1 ? 's' : ''}`}</p>${rows.join('')}`;
+  box.innerHTML = `<p class="muted small">${esc(resultsCount(result, ''))}</p>${rows.join('')}`;
 }
 
 // --- Actions -----------------------------------------------------------------------------
@@ -917,13 +950,13 @@ const INPUTS = {
     const route = current();
     route.query = el.value;
     clearTimeout(searchTimer);
-    searchTimer = setTimeout(() => runSearch(route), 250);
+    searchTimer = setTimeout(() => runSearch(route), 300);
   },
   keyword: (el) => {
     const route = current();
     keywordState(route).free = el.value;
     clearTimeout(searchTimer);
-    searchTimer = setTimeout(() => runKeyword(route), 250);
+    searchTimer = setTimeout(() => runKeyword(route), 300);
   },
   filterRows: (el) => {
     const query = fold(el.value.trim());

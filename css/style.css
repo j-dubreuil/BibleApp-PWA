@@ -440,3 +440,6 @@ mark { background: var(--highlight); color: inherit; border-radius: 3px; padding
 .discover-title { font: 600 17px/1.25 var(--serif); }
 .home-search + .section, .discover + .install-banner { margin-top: 22px; }
 .footer-link { display: block; margin: 14px auto 0; color: var(--muted); font-size: 14px; }
+
+/* Résultats en cours de mise à jour : estompés pendant la nouvelle recherche. */
+#search-results.stale { opacity: 0.55; transition: opacity 0.2s; }

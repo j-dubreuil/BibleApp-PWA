@@ -5,6 +5,9 @@ import {
 
 const SCHEMA_VERSION = 4;
 
+/** Au-delà, le nombre de résultats s'affiche « plus de 5 000 ». */
+export const COUNT_CAP = 5000;
+
 const LANGUAGE_BADGES = { fr: 'FR', en: 'ENG', la: 'LAT', he: 'HÉB', ar: 'AR' };
 
 /** Versets du jour : passages connus, d'un seul verset, numérotés de la même façon dans les trois traductions
@@ -307,7 +310,11 @@ export class Store {
 
   // --- Recherche ---
 
-  async search(fts, translationId, limit = 300) {
+  /**
+   * Recherche plein texte. isStale() permet d'abandonner le comptage si une recherche plus récente attend.
+   * Renvoie null si la recherche a été abandonnée, { error } si elle a échoué.
+   */
+  async search(fts, translationId, limit = 300, isStale = () => false) {
     if (!fts) return { hits: [], total: 0 };
     try {
       const rows = await this.db.query(
@@ -321,18 +328,50 @@ export class Store {
          ORDER BY v.id LIMIT ?`,
         [fts, translationId, limit],
       );
-      const [[total]] = await this.db.query(
-        `SELECT count(*) FROM verses_fts JOIN verses v ON v.id = verses_fts.rowid
-         WHERE verses_fts MATCH ? AND v.translation_id = ?`,
-        [fts, translationId],
-      );
+      if (isStale()) return null;
+      let total = rows.length;
+      if (rows.length === limit) {
+        // Comptage plafonné : compter des dizaines de milliers de versets est lent sur un téléphone.
+        const [[count]] = await this.db.query(
+          `SELECT count(*) FROM (
+             SELECT 1 FROM verses_fts JOIN verses v ON v.id = verses_fts.rowid
+             WHERE verses_fts MATCH ? AND v.translation_id = ? LIMIT ?)`,
+          [fts, translationId, COUNT_CAP + 1],
+        );
+        total = count;
+      }
       return {
         hits: rows.map(([id, book, bookName, chapter, verse, text]) => ({ id, book, bookName, chapter, verse, text })),
         total,
+        capped: total > COUNT_CAP,
       };
-    } catch {
-      return { hits: [], total: 0 };
+    } catch (error) {
+      return { hits: [], total: 0, error: error.message };
     }
+  }
+
+  /**
+   * Une seule recherche à la fois : pendant qu'elle tourne, seule la dernière demandée attend son tour,
+   * les précédentes sont abandonnées (leur promesse renvoie null). Sans cela, sur un téléphone,
+   * les recherches lancées à chaque lettre tapée s'empilent et le résultat se fait attendre.
+   */
+  searchLatest(fts, translationId, limit = 300) {
+    return new Promise((resolve) => {
+      this.pendingSearch?.resolve(null);
+      this.pendingSearch = { fts, translationId, limit, resolve };
+      if (!this.searchRunning) this.runSearchQueue();
+    });
+  }
+
+  async runSearchQueue() {
+    this.searchRunning = true;
+    while (this.pendingSearch) {
+      const job = this.pendingSearch;
+      this.pendingSearch = null;
+      const result = await this.search(job.fts, job.translationId, job.limit, () => this.pendingSearch !== null);
+      job.resolve(this.pendingSearch ? null : result);
+    }
+    this.searchRunning = false;
   }
 
   // --- Interne ---
