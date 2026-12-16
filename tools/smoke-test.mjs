@@ -89,6 +89,9 @@ try {
     await page.fill(field, 'd');
     await page.getByText('Tapez au moins 2 lettres.').waitFor({ timeout: 5000 });
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+    await page.fill(field, 'lumiere');
+    await page.press(field, 'Enter');
+    await page.locator('.hit mark').first().waitFor({ timeout: 15_000 });
   });
 
   await step('sélection de versets et récits en commun', async () => {
