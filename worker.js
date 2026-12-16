@@ -49,8 +49,9 @@ onmessage = async (event) => {
       await open();
       postMessage({ id, ok: true });
     } else {
+      const start = performance.now();
       const rows = db.exec({ sql, bind, returnValue: 'resultRows', rowMode: 'array' });
-      postMessage({ id, ok: true, rows });
+      postMessage({ id, ok: true, rows, ms: Math.round(performance.now() - start) });
     }
   } catch (error) {
     postMessage({ id, ok: false, error: String(error?.message ?? error) });

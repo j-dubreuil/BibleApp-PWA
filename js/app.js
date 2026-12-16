@@ -382,7 +382,10 @@ const SCREENS = {
     return {
       title: 'Rechercher',
       body: `
-        <input class="field" type="search" placeholder="Mot, ou &quot;expression exacte&quot;" value="${esc(route.query)}" data-input="search" aria-label="Rechercher dans la Bible" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <form class="search-form" data-submit="search" role="search">
+          <input class="field" type="search" name="q" placeholder="Mot, ou &quot;expression exacte&quot;" value="${esc(route.query)}" data-input="search" aria-label="Rechercher dans la Bible" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+          <button class="btn primary" type="submit">Rechercher</button>
+        </form>
         <div id="search-results"></div>`,
       after: () => runSearch(route),
     };
@@ -972,6 +975,17 @@ app.addEventListener('click', (event) => {
   ACTIONS[el.dataset.action]?.(el, event);
 });
 app.addEventListener('submit', (event) => {
+  // Onglet Rechercher : bouton ou touche Entrée → recherche immédiate, clavier refermé pour voir les résultats.
+  const searchForm = event.target.closest('[data-submit="search"]');
+  if (searchForm) {
+    event.preventDefault();
+    const route = current();
+    route.query = new FormData(searchForm).get('q')?.toString() ?? '';
+    clearTimeout(searchTimer);
+    searchForm.querySelector('input')?.blur();
+    runSearch(route);
+    return;
+  }
   const form = event.target.closest('[data-submit="homeSearch"]');
   if (!form) return;
   event.preventDefault();

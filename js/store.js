@@ -320,12 +320,12 @@ export class Store {
       const rows = await this.db.query(
         `SELECT v.id, v.book_code, COALESCE(n.name, f.name, v.book_code), v.chapter, v.verse, v.text
          FROM verses_fts
-         JOIN verses v ON v.id = verses_fts.rowid
+         CROSS JOIN verses v ON v.id = verses_fts.rowid
          JOIN translations t ON t.id = v.translation_id
          LEFT JOIN book_names n ON n.code = v.book_code AND n.lang = t.language
          LEFT JOIN book_names f ON f.code = v.book_code AND f.lang = 'fr'
          WHERE verses_fts MATCH ? AND v.translation_id = ?
-         ORDER BY v.id LIMIT ?`,
+         ORDER BY verses_fts.rowid LIMIT ?`,
         [fts, translationId, limit],
       );
       if (isStale()) return null;
@@ -334,7 +334,7 @@ export class Store {
         // Comptage plafonné : compter des dizaines de milliers de versets est lent sur un téléphone.
         const [[count]] = await this.db.query(
           `SELECT count(*) FROM (
-             SELECT 1 FROM verses_fts JOIN verses v ON v.id = verses_fts.rowid
+             SELECT 1 FROM verses_fts CROSS JOIN verses v ON v.id = verses_fts.rowid
              WHERE verses_fts MATCH ? AND v.translation_id = ? LIMIT ?)`,
           [fts, translationId, COUNT_CAP + 1],
         );

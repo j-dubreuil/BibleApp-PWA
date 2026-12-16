@@ -72,16 +72,23 @@ try {
     await page.type(field, 'dieu', { delay: 350 });
     const t0 = Date.now();
     await page.locator('#search-results .searching, #search-results .hit').first().waitFor({ timeout: 2000 });
-    await page.waitForFunction(
-      () => !document.querySelector('#search-results.stale') && /^dieu$/i.test(document.querySelector('#search-results mark')?.textContent ?? ''),
-      null, { timeout: 20_000 },
-    );
+    try {
+      await page.waitForFunction(
+        () => !document.querySelector('#search-results.stale') && /^dieu$/i.test(document.querySelector('#search-results mark')?.textContent ?? ''),
+        null, { timeout: 15_000 },
+      );
+    } finally {
+      const times = await page.evaluate(() => globalThis.__bibleQueryTimes ?? []);
+      for (const t of times.slice(-8)) console.log(`  requête ${t.ms} ms : ${t.sql} ${JSON.stringify(t.bind)}`);
+    }
     console.log(`  résultats affichés ${Date.now() - t0} ms après la dernière lettre`);
+    // Bouton « Rechercher »
+    await page.fill(field, 'lumiere');
+    await page.locator('.search-form button[type="submit"]').click();
+    await page.locator('.hit mark').first().waitFor({ timeout: 15_000 });
     await page.fill(field, 'd');
     await page.getByText('Tapez au moins 2 lettres.').waitFor({ timeout: 5000 });
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
-    await page.fill(field, 'lumiere');
-    await page.locator('.hit mark').first().waitFor();
   });
 
   await step('sélection de versets et récits en commun', async () => {

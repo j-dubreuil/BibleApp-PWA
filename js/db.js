@@ -14,7 +14,15 @@ export class Database {
       const request = this.pending.get(message.id);
       if (!request) return;
       this.pending.delete(message.id);
-      if (message.ok) request.resolve(message.rows);
+      if (message.ok) {
+        // Durée des dernières requêtes (diagnostic, lu par le test automatique)
+        if (message.ms !== undefined) {
+          const log = (globalThis.__bibleQueryTimes ??= []);
+          log.push({ ms: message.ms, sql: request.sql.replace(/\s+/g, ' ').slice(0, 60), bind: request.bind });
+          if (log.length > 50) log.shift();
+        }
+        request.resolve(message.rows);
+      }
       else request.reject(new Error(message.error));
     };
     this.worker.onerror = (event) => {
@@ -26,7 +34,7 @@ export class Database {
   send(message) {
     const id = this.nextId++;
     return new Promise((resolve, reject) => {
-      this.pending.set(id, { resolve, reject });
+      this.pending.set(id, { resolve, reject, sql: message.sql ?? '', bind: message.bind });
       this.worker.postMessage({ id, ...message });
     });
   }

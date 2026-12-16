@@ -443,3 +443,8 @@ mark { background: var(--highlight); color: inherit; border-radius: 3px; padding
 
 /* Résultats en cours de mise à jour : estompés pendant la nouvelle recherche. */
 #search-results.stale { opacity: 0.55; transition: opacity 0.2s; }
+
+/* Onglet Rechercher : champ et bouton côte à côte */
+.search-form { display: flex; gap: 8px; align-items: center; margin: 4px 0 14px; }
+.search-form .field { flex: 1; margin: 0; }
+.search-form .btn { flex: none; padding: 12px 16px; }
