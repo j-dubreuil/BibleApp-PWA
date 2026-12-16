@@ -128,6 +128,7 @@ try {
     await page.locator('.timeline li').first().waitFor();
     await page.locator('[data-action="timelineFilter"][data-filter="coran"]').click();
     await page.getByText("L'Hégire").waitFor();
+    await page.getByText('Kerbala', { exact: true }).waitFor();
     if (await page.getByText('Concile de Nicée').count()) throw new Error('filtre Coran sans effet');
     await page.locator('[data-action="timelineFilter"][data-filter="tout"]').click();
     await page.getByText('Concile de Nicée').waitFor();

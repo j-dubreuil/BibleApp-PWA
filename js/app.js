@@ -266,7 +266,7 @@ const SCREENS = {
           <button class="discover-card" data-action="homeTimeline">
             <span class="discover-icon">${svg(ICON.calendar, 24)}</span>
             <span class="discover-title">Frise chronologique</span>
-            <span class="small muted">Histoire des Églises, de la Torah et du Coran</span>
+            <span class="small muted">Christianisme, judaïsme et islam : textes et séparations</span>
           </button>
           <button class="discover-card" data-action="homeCanon">
             <span class="discover-icon">${svg(ICON.books, 24)}</span>
@@ -609,13 +609,13 @@ const SCREENS = {
     };
     const filter = route.filter ?? 'tout';
     const corpusOf = (e) => e.corpus ?? 'christianisme';
-    const label = { christianisme: 'Christianisme', torah: 'Torah', coran: 'Coran' };
+    const label = { christianisme: 'Christianisme', torah: 'Judaïsme', coran: 'Islam' };
     const events = (data?.timeline ?? []).filter((e) => filter === 'tout' || corpusOf(e) === filter);
     return {
       title: 'Frise chronologique',
       body: `
         <div class="segmented four" role="tablist" aria-label="Afficher">
-          ${[['tout', 'Tout'], ['christianisme', 'Christianisme'], ['torah', 'Torah'], ['coran', 'Coran']].map(([id, text]) => `
+          ${[['tout', 'Tout'], ['christianisme', 'Christianisme'], ['torah', 'Judaïsme'], ['coran', 'Islam']].map(([id, text]) => `
             <button role="tab" class="${filter === id ? 'active' : ''}" aria-selected="${filter === id}" data-action="timelineFilter" data-filter="${id}">${text}</button>`).join('')}
         </div>
         <ol class="timeline">${events.map((e) => `

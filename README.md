@@ -12,7 +12,7 @@ Les mêmes que les apps iPhone et Android, avec en plus une page d'accueil :
 - **Lire** : Louis Segond 1910 (français), World English Bible (anglais), Vulgate clémentine (latin) ; liste des livres avec l'étiquette « Deutérocanonique », taille du texte réglable, numérotation des Psaumes expliquée.
 - **Rechercher** : recherche plein texte (FTS5), sans tenir compte des accents ni des majuscules ; `"expression exacte"` entre guillemets.
 - **Récits communs** : sélectionnez des versets, puis comparez avec la Torah (hébreu, JPS 1917) et le Coran (arabe, Pickthall) ; 40 thèmes, époques racontées et dates de rédaction ; recherche par noms propres.
-- **Traditions** : fiches des courants chrétiens, catégorie à part pour les groupes dont l'appartenance au christianisme est débattue, frise chronologique (christianisme, avec aussi l'histoire de la Torah et du Coran, filtrable), explication des canons.
+- **Traditions** : fiches des courants chrétiens, catégorie à part pour les groupes dont l'appartenance au christianisme est débattue, frise chronologique (christianisme, judaïsme et islam : textes et séparations, filtrable), explication des canons.
 
 ## Utiliser l'app sur un téléphone
 
