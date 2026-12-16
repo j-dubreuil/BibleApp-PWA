@@ -515,7 +515,7 @@ const SCREENS = {
         <h3 class="section">Ce que fait l'app</h3>
         <ul class="points">
           ${point(true, 'Elle rapproche des passages qui parlent du même personnage ou du même récit.')}
-          ${point(true, "La Torah correspond aux cinq premiers livres de la Bible (Genèse à Deutéronome) : pour ces livres, l'app montre le même passage en hébreu et dans une traduction juive.")}
+          ${point(true, "La Torah correspond aux cinq premiers livres de la Bible (Genèse à Deutéronome) : pour ces livres, l'app montre le même passage en hébreu et dans sa traduction anglaise de référence pour les lecteurs juifs (JPS 1917).")}
           ${point(true, "Chaque thème indique l'époque racontée et l'époque où chaque texte a été mis par écrit.")}
         </ul>
         <h3 class="section">Ce qu'elle ne prétend pas faire</h3>
