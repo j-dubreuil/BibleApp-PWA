@@ -28,13 +28,13 @@ jobs:
       - name: Récupérer les outils de l'app iPhone (construction de la base)
         uses: actions/checkout@v4
         with:
-          repository: j-dubreuil/BibleApp
+          repository: j-dubreuil/BibleApp-iOS
           path: bibleapp-ios
           sparse-checkout: data-tools
 
       - name: Vérifier que traditions.json est identique à celui de l'app iPhone
         run: |
-          curl -fsSL https://raw.githubusercontent.com/j-dubreuil/BibleApp/main/ios/Bible/traditions.json -o /tmp/traditions-ios.json
+          curl -fsSL https://raw.githubusercontent.com/j-dubreuil/BibleApp-iOS/main/ios/Bible/traditions.json -o /tmp/traditions-ios.json
           if cmp -s traditions.json /tmp/traditions-ios.json; then echo "Identique"; else echo "::warning::traditions.json diffère de la copie de l'app iPhone"; fi
 
       - name: Télécharger les textes sources

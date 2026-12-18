@@ -1,6 +1,6 @@
 # Bible — version web installable (PWA)
 
-Version web de l'app [BibleApp](https://github.com/j-dubreuil/BibleApp) (iPhone) et [BibleApp-Android](https://github.com/j-dubreuil/BibleApp-Android). Elle s'ouvre dans le navigateur, s'installe sur l'écran d'accueil d'un téléphone et fonctionne ensuite **sans connexion**.
+Version web de l'app [BibleApp](https://github.com/j-dubreuil/BibleApp-iOS) (iPhone) et [BibleApp-Android](https://github.com/j-dubreuil/BibleApp-Android). Elle s'ouvre dans le navigateur, s'installe sur l'écran d'accueil d'un téléphone et fonctionne ensuite **sans connexion**.
 
 **Adresse :** https://j-dubreuil.github.io/BibleApp-PWA/
 
@@ -29,11 +29,11 @@ Les mises à jour s'installent d'elles-mêmes à l'ouverture suivante quand le t
 ## Fonctionnement technique
 
 - HTML, CSS et JavaScript sans framework ni étape de compilation (`index.html`, `css/`, `js/`).
-- La base `bible.sqlite` est la même que celle des apps (schéma v4, construite par `data-tools/build_bible_db.py` du dépôt BibleApp).
+- La base `bible.sqlite` est la même que celle des apps (schéma v4, construite par `data-tools/build_bible_db.py` du dépôt BibleApp-iOS).
 - [SQLite WebAssembly](https://sqlite.org/wasm) (version officielle, FTS5 compris) tourne dans un Web Worker (`worker.js`) ; la base est chargée en mémoire.
 - Le service worker (`sw.js`) garde l'app et la base en cache ; leurs empreintes, inscrites au déploiement, renouvellent le cache à chaque changement.
 - Apparence inspirée des manuscrits enluminés : bandeaux bleu lapis, lettrine dorée en tête de chapitre, numéros de verset en rouge. Polices EB Garamond (lecture), Amiri (arabe) et Frank Ruhl Libre (hébreu), sous licence OFL, installées depuis Fontsource et servies par le site pour fonctionner hors ligne. Mode sombre automatique.
-- `traditions.json` est une copie de `ios/Bible/traditions.json` du dépôt BibleApp : les deux doivent rester identiques.
+- `traditions.json` est une copie de `ios/Bible/traditions.json` du dépôt BibleApp-iOS : les deux doivent rester identiques.
 
 ## Publication
 
@@ -50,7 +50,7 @@ Les mises à jour s'installent d'elles-mêmes à l'ouverture suivante quand le t
 
 ```sh
 npm install
-# bible.sqlite construite avec build_bible_db.py (dépôt BibleApp), placée à la racine
+# bible.sqlite construite avec build_bible_db.py (dépôt BibleApp-iOS), placée à la racine
 node tools/assemble.mjs bible.sqlite
 node tools/serve.mjs dist 8080      # puis http://localhost:8080/
 node tools/smoke-test.mjs           # test (après « npx playwright install chromium »)
